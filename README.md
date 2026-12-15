@@ -74,7 +74,7 @@ Não é necessário instalar Ionic CLI nem Angular CLI globalmente: tudo é exec
 ## 1. Obter o código e instalar as dependências
 
 ```bash
-git clone https://github.com/SEU-USUARIO/mobileRickAndMorty.git
+git clone https://github.com/cezaraugusto0/mobileRickAndMorty.git
 cd mobileRickAndMorty
 npm ci
 ```
