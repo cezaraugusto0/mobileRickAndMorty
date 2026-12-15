@@ -1,0 +1,10 @@
+.char-card { margin: 0; overflow: hidden; }
+.char-row { display: flex; align-items: stretch; }
+.char-img { width: 120px; height: 120px; object-fit: cover; flex-shrink: 0; background: #0b1a14; }
+.skeleton-img { width: 120px; height: 120px; margin: 0; flex-shrink: 0; }
+.char-info { padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.char-info h2 { margin: 0; font-size: 17px; font-weight: 700; color: var(--ion-color-primary); overflow-wrap: anywhere; }
+.char-info p { margin: 0; font-size: 13px; opacity: 0.9; overflow-wrap: anywhere; }
+.place ion-icon { vertical-align: -2px; color: var(--ion-color-secondary); }
+.count { padding: 8px 16px 0; }
+.state-box.small { padding: 16px; }

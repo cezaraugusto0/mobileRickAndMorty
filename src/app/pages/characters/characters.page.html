@@ -1,0 +1,126 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Personagens</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      placeholder="Buscar por nome"
+      [debounce]="500"
+      [value]="filters.name ?? ''"
+      (ionInput)="onSearch($event)"
+    ></ion-searchbar>
+    <div class="filters-row">
+      <ion-select
+        label="Status"
+        label-placement="floating"
+        interface="action-sheet"
+        fill="outline"
+        [value]="filters.status"
+        (ionChange)="onFilter('status', $event)"
+      >
+        <ion-select-option value="">Todos</ion-select-option>
+        <ion-select-option value="alive">Vivo</ion-select-option>
+        <ion-select-option value="dead">Morto</ion-select-option>
+        <ion-select-option value="unknown">Desconhecido</ion-select-option>
+      </ion-select>
+      <ion-select
+        label="Gênero"
+        label-placement="floating"
+        interface="action-sheet"
+        fill="outline"
+        [value]="filters.gender"
+        (ionChange)="onFilter('gender', $event)"
+      >
+        <ion-select-option value="">Todos</ion-select-option>
+        <ion-select-option value="female">Feminino</ion-select-option>
+        <ion-select-option value="male">Masculino</ion-select-option>
+        <ion-select-option value="genderless">Sem gênero</ion-select-option>
+        <ion-select-option value="unknown">Desconhecido</ion-select-option>
+      </ion-select>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Carregando (primeira página / nova busca) -->
+  @if (loading) {
+    <div class="list-wrap">
+      @for (n of [1, 2, 3, 4, 5, 6]; track n) {
+        <ion-card class="char-card">
+          <div class="char-row">
+            <ion-skeleton-text [animated]="true" class="skeleton-img"></ion-skeleton-text>
+            <div class="char-info">
+              <ion-skeleton-text [animated]="true" style="width: 60%; height: 18px"></ion-skeleton-text>
+              <ion-skeleton-text [animated]="true" style="width: 40%"></ion-skeleton-text>
+              <ion-skeleton-text [animated]="true" style="width: 80%"></ion-skeleton-text>
+            </div>
+          </div>
+        </ion-card>
+      }
+    </div>
+  }
+
+  <!-- Erro de comunicação (sem dados na tela) -->
+  @if (!loading && error && characters.length === 0) {
+    <div class="state-box error">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <h3>Falha na comunicação</h3>
+      <p>Não foi possível consultar a Rick and Morty API. Verifique sua conexão com a internet.</p>
+      <ion-button (click)="retry()">Tentar novamente</ion-button>
+    </div>
+  }
+
+  <!-- Nenhum resultado -->
+  @if (!loading && !error && characters.length === 0) {
+    <div class="state-box">
+      <ion-icon name="search-outline"></ion-icon>
+      <h3>Nenhum personagem encontrado</h3>
+      <p>Altere o nome ou os filtros e tente novamente.</p>
+    </div>
+  }
+
+  <!-- Lista -->
+  @if (!loading && characters.length > 0) {
+    <div class="count">
+      <ion-note>{{ characters.length }} de {{ total }} personagens</ion-note>
+    </div>
+    <div class="list-wrap">
+      @for (c of characters; track c.id) {
+        <ion-card class="char-card">
+          <div class="char-row">
+            <img [src]="c.image" [alt]="c.name" loading="lazy" class="char-img" />
+            <div class="char-info">
+              <h2>{{ c.name }}</h2>
+              <span class="badge-status">
+                <span class="dot" [class]="statusClass(c.status)"></span>
+                {{ statusLabel(c.status) }} · {{ c.species }}
+              </span>
+              <p><strong>Gênero:</strong> {{ genderLabel(c.gender) }}</p>
+              <p class="place"><ion-icon name="planet-outline"></ion-icon> <strong>Origem:</strong> {{ c.origin.name || 'Desconhecida' }}</p>
+              <p class="place"><ion-icon name="location-outline"></ion-icon> <strong>Local atual:</strong> {{ c.location.name || 'Desconhecido' }}</p>
+            </div>
+          </div>
+        </ion-card>
+      }
+    </div>
+
+    @if (loadingMore) {
+      <div class="state-box small"><ion-spinner name="crescent"></ion-spinner></div>
+    }
+
+    @if (error) {
+      <div class="state-box error small">
+        <p>Falha ao carregar mais personagens.</p>
+        <ion-button size="small" (click)="retry()">Tentar novamente</ion-button>
+      </div>
+    }
+  }
+
+  <ion-infinite-scroll [disabled]="!hasMore || !!error" threshold="150px" (ionInfinite)="loadMore($event)">
+    <ion-infinite-scroll-content loadingSpinner="crescent" loadingText="Carregando mais..."></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

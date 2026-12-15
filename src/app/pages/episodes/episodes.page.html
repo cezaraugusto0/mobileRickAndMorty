@@ -1,0 +1,96 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Episódios</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      placeholder="Nome ou código (ex.: S01E01)"
+      [debounce]="500"
+      [value]="query"
+      (ionInput)="onSearch($event)"
+    ></ion-searchbar>
+    <ion-segment [scrollable]="true" [value]="season" (ionChange)="onSeason($event)">
+      <ion-segment-button value="">
+        <ion-label>Todas</ion-label>
+      </ion-segment-button>
+      @for (s of seasons; track s) {
+        <ion-segment-button [value]="s">
+          <ion-label>T{{ +s.slice(1) }}</ion-label>
+        </ion-segment-button>
+      }
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (loading) {
+    <div class="list-wrap">
+      @for (n of [1, 2, 3, 4, 5, 6]; track n) {
+        <ion-card class="ep-card">
+          <ion-card-content>
+            <ion-skeleton-text [animated]="true" style="width: 70%; height: 18px"></ion-skeleton-text>
+            <ion-skeleton-text [animated]="true" style="width: 40%"></ion-skeleton-text>
+            <ion-skeleton-text [animated]="true" style="width: 55%"></ion-skeleton-text>
+          </ion-card-content>
+        </ion-card>
+      }
+    </div>
+  }
+
+  @if (!loading && error && episodes.length === 0) {
+    <div class="state-box error">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <h3>Falha na comunicação</h3>
+      <p>Não foi possível consultar a Rick and Morty API. Verifique sua conexão com a internet.</p>
+      <ion-button (click)="retry()">Tentar novamente</ion-button>
+    </div>
+  }
+
+  @if (!loading && !error && episodes.length === 0) {
+    <div class="state-box">
+      <ion-icon name="search-outline"></ion-icon>
+      <h3>Nenhum episódio encontrado</h3>
+      <p>Altere a busca ou a temporada e tente novamente.</p>
+    </div>
+  }
+
+  @if (!loading && episodes.length > 0) {
+    <div class="count">
+      <ion-note>{{ episodes.length }} de {{ total }} episódios</ion-note>
+    </div>
+    <div class="list-wrap">
+      @for (e of episodes; track e.id) {
+        <ion-card class="ep-card">
+          <ion-card-content>
+            <div class="ep-top">
+              <span class="code">{{ e.episode }}</span>
+              <span class="meta">Temporada {{ parse(e.episode).season }} · Episódio {{ parse(e.episode).number }}</span>
+            </div>
+            <h2>{{ e.name }}</h2>
+            <p class="date"><ion-icon name="calendar-outline"></ion-icon> {{ formatDate(e.air_date) }}</p>
+            <p class="chars">{{ e.characters.length }} personagens no episódio</p>
+          </ion-card-content>
+        </ion-card>
+      }
+    </div>
+
+    @if (loadingMore) {
+      <div class="state-box small"><ion-spinner name="crescent"></ion-spinner></div>
+    }
+
+    @if (error) {
+      <div class="state-box error small">
+        <p>Falha ao carregar mais episódios.</p>
+        <ion-button size="small" (click)="retry()">Tentar novamente</ion-button>
+      </div>
+    }
+  }
+
+  <ion-infinite-scroll [disabled]="!hasMore || !!error" threshold="150px" (ionInfinite)="loadMore($event)">
+    <ion-infinite-scroll-content loadingSpinner="crescent" loadingText="Carregando mais..."></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

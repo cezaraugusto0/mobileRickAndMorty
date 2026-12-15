@@ -1,0 +1,13 @@
+.ep-card { margin: 0; }
+.ep-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.code {
+  background: var(--ion-color-primary); color: var(--ion-color-primary-contrast);
+  font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px;
+}
+.meta { font-size: 12px; opacity: 0.75; }
+h2 { margin: 8px 0 6px; font-size: 18px; color: var(--ion-color-primary); overflow-wrap: anywhere; }
+p { margin: 2px 0; font-size: 13px; }
+.date ion-icon { vertical-align: -2px; color: var(--ion-color-secondary); }
+.chars { opacity: 0.75; }
+.count { padding: 8px 16px 0; }
+.state-box.small { padding: 16px; }

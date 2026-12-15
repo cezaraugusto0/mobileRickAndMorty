@@ -1,0 +1,29 @@
+/* Tema Rick and Morty: verde portal + ciano sobre fundo escuro */
+:root {
+  --ion-color-primary: #97ce4c;
+  --ion-color-primary-rgb: 151, 206, 76;
+  --ion-color-primary-contrast: #0b1a14;
+  --ion-color-primary-contrast-rgb: 11, 26, 20;
+  --ion-color-primary-shade: #85b543;
+  --ion-color-primary-tint: #a1d35e;
+
+  --ion-color-secondary: #44e0f0;
+  --ion-color-secondary-rgb: 68, 224, 240;
+  --ion-color-secondary-contrast: #0b1a14;
+  --ion-color-secondary-contrast-rgb: 11, 26, 20;
+  --ion-color-secondary-shade: #3bc5d3;
+  --ion-color-secondary-tint: #56e3f2;
+
+  --ion-background-color: #0b1a14;
+  --ion-background-color-rgb: 11, 26, 20;
+  --ion-text-color: #e8f3ea;
+  --ion-text-color-rgb: 232, 243, 234;
+  --ion-toolbar-background: #10261d;
+  --ion-toolbar-color: #e8f3ea;
+  --ion-tab-bar-background: #10261d;
+  --ion-tab-bar-color: #8aa596;
+  --ion-tab-bar-color-selected: #97ce4c;
+  --ion-card-background: #14302a;
+  --ion-item-background: #14302a;
+  --ion-border-color: #214438;
+}
